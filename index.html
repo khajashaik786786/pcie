@@ -1,0 +1,2639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCIe Academy — Complete Free Learning Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #040810;
+  --bg2: #080f1e;
+  --bg3: #0d1a30;
+  --panel: #0a1525;
+  --panel2: #0f1e35;
+  --accent: #00d4ff;
+  --accent2: #0066ff;
+  --accent3: #00ff88;
+  --accent4: #ff6b35;
+  --accent5: #a855f7;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --border: rgba(0,212,255,0.15);
+  --border2: rgba(0,102,255,0.2);
+  --glow: 0 0 30px rgba(0,212,255,0.15);
+  --glow2: 0 0 60px rgba(0,102,255,0.1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ── GRID BACKGROUND ── */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--accent2); border-radius:3px; }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0;
+  z-index:1000;
+  background:rgba(4,8,16,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.nav-logo {
+  font-family:'JetBrains Mono', monospace;
+  font-size:1.1rem;
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:2px;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.nav-logo span {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display:flex;
+  gap:6px;
+  list-style:none;
+  flex-wrap:wrap;
+}
+
+.nav-links a {
+  color:var(--text2);
+  text-decoration:none;
+  font-size:0.78rem;
+  font-family:'JetBrains Mono', monospace;
+  padding:6px 12px;
+  border-radius:4px;
+  border:1px solid transparent;
+  transition:all 0.2s;
+  letter-spacing:0.5px;
+}
+
+.nav-links a:hover {
+  color:var(--accent);
+  border-color:var(--border);
+  background:rgba(0,212,255,0.05);
+}
+
+/* ── HERO ── */
+.hero {
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:100px 2rem 4rem;
+  z-index:1;
+  overflow:hidden;
+}
+
+.hero-bg-orb {
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  pointer-events:none;
+}
+.orb1 { width:600px; height:600px; background:rgba(0,102,255,0.08); top:-100px; left:-100px; }
+.orb2 { width:500px; height:500px; background:rgba(0,212,255,0.06); bottom:-100px; right:-100px; }
+.orb3 { width:400px; height:400px; background:rgba(168,85,247,0.05); top:50%; left:50%; transform:translate(-50%,-50%); }
+
+.hero-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(0,212,255,0.08);
+  border:1px solid rgba(0,212,255,0.25);
+  border-radius:100px;
+  padding:8px 20px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.75rem;
+  color:var(--accent);
+  letter-spacing:2px;
+  margin-bottom:2rem;
+  animation: fadeInDown 0.8s ease;
+}
+
+.hero-badge::before {
+  content:'';
+  width:8px; height:8px;
+  background:var(--accent3);
+  border-radius:50%;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(1.3); }
+}
+
+.hero h1 {
+  font-family:'Syne', sans-serif;
+  font-size:clamp(3rem, 8vw, 6.5rem);
+  font-weight:800;
+  line-height:1.05;
+  margin-bottom:1.5rem;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.hero h1 .line1 {
+  display:block;
+  color:var(--text);
+}
+
+.hero h1 .line2 {
+  display:block;
+  background:linear-gradient(135deg, var(--accent), var(--accent2), var(--accent5));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-sub {
+  font-size:1.1rem;
+  color:var(--text2);
+  max-width:600px;
+  margin:0 auto 3rem;
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.hero-stats {
+  display:flex;
+  gap:3rem;
+  justify-content:center;
+  flex-wrap:wrap;
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.stat {
+  text-align:center;
+}
+
+.stat-num {
+  font-family:'JetBrains Mono', monospace;
+  font-size:2rem;
+  font-weight:700;
+  color:var(--accent);
+}
+
+.stat-label {
+  font-size:0.78rem;
+  color:var(--text3);
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.hero-cta {
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:3rem;
+  animation: fadeInUp 0.8s ease 0.8s both;
+}
+
+.btn-primary {
+  background:linear-gradient(135deg, var(--accent2), var(--accent));
+  color:#000;
+  font-weight:700;
+  padding:14px 32px;
+  border-radius:6px;
+  text-decoration:none;
+  font-size:0.9rem;
+  letter-spacing:0.5px;
+  transition:all 0.3s;
+  box-shadow:0 4px 20px rgba(0,102,255,0.3);
+}
+
+.btn-primary:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(0,102,255,0.5);
+}
+
+.btn-secondary {
+  background:transparent;
+  color:var(--accent);
+  font-weight:600;
+  padding:14px 32px;
+  border-radius:6px;
+  text-decoration:none;
+  font-size:0.9rem;
+  border:1px solid var(--border);
+  transition:all 0.3s;
+}
+
+.btn-secondary:hover {
+  background:rgba(0,212,255,0.05);
+  border-color:var(--accent);
+}
+
+@keyframes fadeInDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeInUp   { from { opacity:0; transform:translateY(20px);  } to { opacity:1; transform:translateY(0); } }
+
+/* ── SECTION WRAPPER ── */
+.section {
+  position:relative;
+  z-index:1;
+  padding:6rem 2rem;
+  max-width:1300px;
+  margin:0 auto;
+}
+
+.section-full {
+  position:relative;
+  z-index:1;
+  padding:6rem 2rem;
+}
+
+.section-label {
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.72rem;
+  color:var(--accent);
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:1rem;
+}
+
+.section-title {
+  font-family:'Syne', sans-serif;
+  font-size:clamp(2rem, 4vw, 3rem);
+  font-weight:800;
+  margin-bottom:1rem;
+}
+
+.section-title span {
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.section-desc {
+  color:var(--text2);
+  font-size:1rem;
+  max-width:650px;
+  margin-bottom:3rem;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  border:none;
+  border-top:1px solid var(--border);
+  margin:0;
+}
+
+/* ── LEARNING PATH ── */
+.path-container {
+  position:relative;
+}
+
+.path-line {
+  position:absolute;
+  left:28px;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:linear-gradient(to bottom, var(--accent2), var(--accent5), var(--accent3));
+}
+
+.path-steps {
+  display:flex;
+  flex-direction:column;
+  gap:2rem;
+  padding-left:80px;
+}
+
+.path-step {
+  position:relative;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:2rem;
+  transition:all 0.3s;
+}
+
+.path-step:hover {
+  border-color:var(--accent);
+  box-shadow:var(--glow);
+  transform:translateX(4px);
+}
+
+.path-step-num {
+  position:absolute;
+  left:-52px;
+  top:50%;
+  transform:translateY(-50%);
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'JetBrains Mono', monospace;
+  font-weight:700;
+  font-size:0.9rem;
+  z-index:2;
+}
+
+.step-week { font-size:0.72rem; color:var(--accent3); font-family:'JetBrains Mono', monospace; letter-spacing:2px; text-transform:uppercase; margin-bottom:0.5rem; }
+.step-title { font-family:'Syne', sans-serif; font-size:1.3rem; font-weight:700; margin-bottom:0.5rem; }
+.step-desc { color:var(--text2); font-size:0.9rem; margin-bottom:1rem; }
+
+.step-topics {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.topic-tag {
+  background:rgba(0,212,255,0.08);
+  border:1px solid rgba(0,212,255,0.2);
+  color:var(--accent);
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.7rem;
+  padding:4px 12px;
+  border-radius:100px;
+  letter-spacing:0.5px;
+}
+
+/* ── ARCHITECTURE SECTION ── */
+.arch-bg {
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.layer-stack {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  max-width:900px;
+  margin:0 auto;
+}
+
+.layer-card {
+  border-radius:10px;
+  padding:1.8rem 2rem;
+  border:1px solid var(--border);
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:2rem;
+  align-items:center;
+  transition:all 0.3s;
+  cursor:default;
+}
+
+.layer-card:hover {
+  transform:scale(1.01);
+  z-index:2;
+}
+
+.layer-tl  { background:linear-gradient(135deg, rgba(0,212,255,0.12), rgba(0,102,255,0.08)); border-color:rgba(0,212,255,0.3); }
+.layer-dll { background:linear-gradient(135deg, rgba(168,85,247,0.12), rgba(0,102,255,0.08)); border-color:rgba(168,85,247,0.3); }
+.layer-pl  { background:linear-gradient(135deg, rgba(0,255,136,0.10), rgba(0,212,255,0.06)); border-color:rgba(0,255,136,0.3); }
+.layer-app { background:linear-gradient(135deg, rgba(255,107,53,0.10), rgba(168,85,247,0.06)); border-color:rgba(255,107,53,0.25); }
+
+.layer-name {
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.8rem;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:4px;
+}
+
+.layer-full { font-family:'Syne', sans-serif; font-size:1.2rem; font-weight:700; }
+.layer-role { color:var(--text2); font-size:0.88rem; }
+.layer-items { display:flex; flex-wrap:wrap; gap:8px; }
+.layer-item {
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:4px;
+  padding:3px 10px;
+  font-size:0.75rem;
+  font-family:'JetBrains Mono', monospace;
+  color:var(--text2);
+}
+
+.layer-arrow {
+  text-align:center;
+  color:var(--text3);
+  font-size:1.5rem;
+  line-height:1;
+  padding:4px;
+}
+
+/* ── TOPIC GRID ── */
+.topics-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(360px, 1fr));
+  gap:1.5rem;
+}
+
+.topic-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  transition:all 0.3s;
+}
+
+.topic-card:hover {
+  border-color:var(--accent);
+  box-shadow:var(--glow);
+  transform:translateY(-4px);
+}
+
+.topic-header {
+  padding:1.5rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  border-bottom:1px solid var(--border);
+}
+
+.topic-icon {
+  width:44px; height:44px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+
+.topic-icon-blue   { background:rgba(0,212,255,0.12); }
+.topic-icon-purple { background:rgba(168,85,247,0.12); }
+.topic-icon-green  { background:rgba(0,255,136,0.10); }
+.topic-icon-orange { background:rgba(255,107,53,0.12); }
+.topic-icon-red    { background:rgba(255,68,68,0.12); }
+.topic-icon-yellow { background:rgba(255,200,0,0.12); }
+
+.topic-num {
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.65rem;
+  color:var(--text3);
+  letter-spacing:2px;
+}
+
+.topic-name {
+  font-family:'Syne', sans-serif;
+  font-size:1.05rem;
+  font-weight:700;
+}
+
+.topic-body { padding:1.5rem; }
+.topic-body p { color:var(--text2); font-size:0.88rem; margin-bottom:1rem; }
+
+.subtopic-list {
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.subtopic-list li {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:0.83rem;
+  color:var(--text2);
+}
+
+.subtopic-list li::before {
+  content:'▸';
+  color:var(--accent);
+  flex-shrink:0;
+  margin-top:2px;
+}
+
+/* ── VIDEO SECTION ── */
+.video-bg {
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.video-tabs {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:2rem;
+}
+
+.tab-btn {
+  background:transparent;
+  color:var(--text2);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:8px 18px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.75rem;
+  cursor:pointer;
+  transition:all 0.2s;
+  letter-spacing:0.5px;
+}
+
+.tab-btn:hover, .tab-btn.active {
+  background:rgba(0,212,255,0.08);
+  color:var(--accent);
+  border-color:var(--accent);
+}
+
+.video-panel { display:none; }
+.video-panel.active { display:block; }
+
+.video-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(340px, 1fr));
+  gap:1.5rem;
+}
+
+.video-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  transition:all 0.3s;
+}
+
+.video-card:hover {
+  border-color:var(--accent2);
+  box-shadow:0 0 30px rgba(0,102,255,0.15);
+  transform:translateY(-3px);
+}
+
+.video-embed {
+  position:relative;
+  padding-top:56.25%;
+  background:#000;
+}
+
+.video-embed iframe {
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  border:none;
+}
+
+.video-info {
+  padding:1.2rem;
+}
+
+.video-level {
+  display:inline-block;
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.65rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:3px 10px;
+  border-radius:100px;
+  margin-bottom:8px;
+}
+
+.level-beginner  { background:rgba(0,255,136,0.12); color:var(--accent3); border:1px solid rgba(0,255,136,0.2); }
+.level-mid       { background:rgba(0,212,255,0.10); color:var(--accent);  border:1px solid rgba(0,212,255,0.2); }
+.level-advanced  { background:rgba(168,85,247,0.10); color:var(--accent5); border:1px solid rgba(168,85,247,0.2); }
+.level-verif     { background:rgba(255,107,53,0.10); color:var(--accent4); border:1px solid rgba(255,107,53,0.2); }
+
+.video-title {
+  font-family:'Syne', sans-serif;
+  font-size:0.95rem;
+  font-weight:700;
+  margin-bottom:6px;
+  line-height:1.4;
+}
+
+.video-desc {
+  font-size:0.8rem;
+  color:var(--text3);
+}
+
+/* ── TLP TABLE ── */
+.tlp-section-bg {
+  background: var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.tlp-table-wrap { overflow-x:auto; }
+
+.tlp-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.85rem;
+}
+
+.tlp-table th {
+  background:rgba(0,212,255,0.08);
+  color:var(--accent);
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.72rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:14px 16px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+}
+
+.tlp-table td {
+  padding:14px 16px;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  color:var(--text2);
+  vertical-align:top;
+}
+
+.tlp-table tr:hover td { background:rgba(0,212,255,0.03); }
+
+.tlp-type {
+  font-family:'JetBrains Mono', monospace;
+  font-weight:700;
+  color:var(--accent);
+  font-size:0.9rem;
+}
+
+.tlp-badge {
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:100px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.65rem;
+  letter-spacing:1px;
+}
+
+.posted    { background:rgba(0,255,136,0.1); color:var(--accent3); border:1px solid rgba(0,255,136,0.2); }
+.non-posted { background:rgba(255,107,53,0.1); color:var(--accent4); border:1px solid rgba(255,107,53,0.2); }
+.completion { background:rgba(168,85,247,0.1); color:var(--accent5); border:1px solid rgba(168,85,247,0.2); }
+
+/* ── LTSSM ── */
+.ltssm-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
+  gap:1rem;
+}
+
+.ltssm-state {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1.2rem;
+  transition:all 0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.ltssm-state::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:3px;
+}
+
+.ltssm-state:hover {
+  border-color:var(--accent);
+  transform:translateY(-2px);
+  box-shadow:var(--glow);
+}
+
+.st-detect::before    { background:var(--accent4); }
+.st-polling::before   { background:var(--accent); }
+.st-config::before    { background:var(--accent5); }
+.st-l0::before        { background:var(--accent3); }
+.st-recovery::before  { background:#fbbf24; }
+.st-l0s::before       { background:var(--accent2); }
+.st-l1::before        { background:#a78bfa; }
+.st-l2::before        { background:var(--text3); }
+.st-hotreset::before  { background:#f87171; }
+.st-disabled::before  { background:#374151; }
+.st-loopback::before  { background:#34d399; }
+
+.state-name {
+  font-family:'JetBrains Mono', monospace;
+  font-weight:700;
+  font-size:0.9rem;
+  color:var(--accent);
+  margin-bottom:4px;
+}
+
+.state-desc {
+  font-size:0.78rem;
+  color:var(--text3);
+  line-height:1.5;
+}
+
+/* ── CODE BLOCK ── */
+.code-block {
+  background:rgba(0,0,0,0.4);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  margin:1.5rem 0;
+}
+
+.code-header {
+  background:rgba(0,212,255,0.06);
+  border-bottom:1px solid var(--border);
+  padding:10px 16px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.75rem;
+  color:var(--text3);
+}
+
+.code-dot {
+  width:10px; height:10px;
+  border-radius:50%;
+}
+
+.code-body {
+  padding:1.5rem;
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.82rem;
+  line-height:1.8;
+  color:#a8c7fa;
+  overflow-x:auto;
+}
+
+.kw { color:#f29668; }
+.cm { color:#607b96; font-style:italic; }
+.str { color:#87c988; }
+.num { color:#ffd580; }
+.fn  { color:#82b1ff; }
+.type { color:#80cbc4; }
+.op  { color:var(--accent); }
+
+/* ── GLOSSARY ── */
+.gloss-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+  gap:1rem;
+}
+
+.gloss-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1.2rem 1.5rem;
+  transition:all 0.3s;
+}
+
+.gloss-card:hover {
+  border-color:var(--border2);
+  background:var(--panel2);
+}
+
+.gloss-term {
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.88rem;
+  font-weight:700;
+  color:var(--accent);
+  margin-bottom:6px;
+}
+
+.gloss-def {
+  font-size:0.82rem;
+  color:var(--text2);
+  line-height:1.6;
+}
+
+/* ── ACCORDION ── */
+.accordion { display:flex; flex-direction:column; gap:8px; }
+
+.acc-item {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.acc-header {
+  padding:1.2rem 1.5rem;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:'Syne', sans-serif;
+  font-weight:600;
+  font-size:1rem;
+  transition:all 0.2s;
+  user-select:none;
+}
+
+.acc-header:hover { background:rgba(0,212,255,0.04); }
+.acc-header.open  { color:var(--accent); border-bottom:1px solid var(--border); }
+
+.acc-arrow {
+  transition:transform 0.3s;
+  color:var(--accent);
+  font-size:1.2rem;
+  line-height:1;
+}
+
+.acc-header.open .acc-arrow { transform:rotate(90deg); }
+
+.acc-body {
+  padding:0 1.5rem;
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.4s ease, padding 0.3s;
+}
+
+.acc-body.open {
+  padding:1.5rem;
+  max-height:1000px;
+}
+
+.acc-body p { color:var(--text2); font-size:0.9rem; margin-bottom:1rem; }
+.acc-body ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.acc-body li { color:var(--text2); font-size:0.88rem; padding-left:1.2rem; position:relative; }
+.acc-body li::before { content:'→'; color:var(--accent); position:absolute; left:0; }
+
+/* ── SPEED TABLE ── */
+.speed-table-wrap { overflow-x:auto; }
+
+.speed-table {
+  width:100%;
+  border-collapse:collapse;
+}
+
+.speed-table th {
+  background:rgba(0,102,255,0.1);
+  color:var(--accent2);
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.72rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:12px 16px;
+  text-align:left;
+  border-bottom:1px solid var(--border2);
+}
+
+.speed-table td {
+  padding:12px 16px;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.82rem;
+  color:var(--text2);
+}
+
+.speed-table tr:hover td { background:rgba(0,102,255,0.04); }
+
+.gen-label {
+  font-weight:700;
+  color:var(--accent);
+}
+
+.speed-bar-cell { min-width:200px; }
+
+.speed-bar {
+  height:8px;
+  border-radius:4px;
+  background:linear-gradient(90deg, var(--accent2), var(--accent));
+  transition:width 0.3s;
+}
+
+/* ── INTERVIEW SECTION ── */
+.interview-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(340px, 1fr));
+  gap:1.2rem;
+}
+
+.interview-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1.5rem;
+  transition:all 0.3s;
+}
+
+.interview-card:hover {
+  border-color:var(--accent5);
+  box-shadow:0 0 25px rgba(168,85,247,0.1);
+}
+
+.interview-q {
+  font-family:'Syne', sans-serif;
+  font-size:0.95rem;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:0.75rem;
+  display:flex;
+  gap:10px;
+}
+
+.interview-q::before {
+  content:'Q';
+  background:rgba(168,85,247,0.15);
+  color:var(--accent5);
+  border:1px solid rgba(168,85,247,0.25);
+  border-radius:4px;
+  width:24px; height:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.75rem;
+  flex-shrink:0;
+  margin-top:2px;
+}
+
+.interview-a {
+  font-size:0.85rem;
+  color:var(--text2);
+  padding-left:34px;
+  line-height:1.6;
+}
+
+/* ── FOOTER ── */
+footer {
+  position:relative;
+  z-index:1;
+  border-top:1px solid var(--border);
+  background:var(--bg2);
+  padding:4rem 2rem 2rem;
+}
+
+.footer-inner {
+  max-width:1300px;
+  margin:0 auto;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;
+  margin-bottom:3rem;
+}
+
+.footer-brand .logo {
+  font-family:'JetBrains Mono', monospace;
+  font-size:1.2rem;
+  font-weight:700;
+  color:var(--accent);
+  margin-bottom:1rem;
+  display:block;
+}
+
+.footer-brand p {
+  font-size:0.85rem;
+  color:var(--text3);
+  line-height:1.7;
+}
+
+.footer-col h4 {
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.72rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:1rem;
+}
+
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.footer-col a {
+  font-size:0.85rem;
+  color:var(--text3);
+  text-decoration:none;
+  transition:color 0.2s;
+}
+.footer-col a:hover { color:var(--accent); }
+
+.footer-bottom {
+  border-top:1px solid var(--border);
+  padding-top:2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:1rem;
+}
+
+.footer-bottom p {
+  font-size:0.8rem;
+  color:var(--text3);
+  font-family:'JetBrains Mono', monospace;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px) {
+  .nav-links { display:none; }
+  .layer-card { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+}
+
+@media(max-width:600px) {
+  .section { padding:4rem 1rem; }
+  .path-steps { padding-left:60px; }
+  .path-line { left:20px; }
+  .path-step-num { left:-40px; width:32px; height:32px; }
+  .hero-stats { gap:2rem; }
+  .footer-grid { grid-template-columns:1fr; }
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal {
+  opacity:0;
+  transform:translateY(30px);
+  transition:all 0.7s ease;
+}
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ── QUICK REFERENCE CARDS ── */
+.ref-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+  gap:1rem;
+}
+
+.ref-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1.5rem;
+}
+
+.ref-card h4 {
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.8rem;
+  color:var(--accent);
+  letter-spacing:1px;
+  margin-bottom:1rem;
+  text-transform:uppercase;
+}
+
+.ref-row {
+  display:flex;
+  justify-content:space-between;
+  padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  font-size:0.82rem;
+}
+.ref-row:last-child { border:none; }
+.ref-key { color:var(--text3); font-family:'JetBrains Mono', monospace; }
+.ref-val { color:var(--text); font-weight:500; }
+
+/* ── PROGRESS INDICATOR ── */
+.progress-bar {
+  position:fixed;
+  top:64px;
+  left:0;
+  height:2px;
+  background:linear-gradient(90deg, var(--accent2), var(--accent));
+  z-index:999;
+  transition:width 0.1s;
+}
+
+/* ── SEARCH BAR ── */
+.search-wrap {
+  position:relative;
+  max-width:500px;
+  margin-bottom:2rem;
+}
+
+.search-input {
+  width:100%;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px 16px 12px 44px;
+  color:var(--text);
+  font-family:'Space Grotesk', sans-serif;
+  font-size:0.9rem;
+  outline:none;
+  transition:border-color 0.2s;
+}
+
+.search-input:focus { border-color:var(--accent); }
+.search-input::placeholder { color:var(--text3); }
+
+.search-icon {
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--text3);
+  font-size:1rem;
+}
+
+/* Callout */
+.callout {
+  background:rgba(0,212,255,0.06);
+  border:1px solid rgba(0,212,255,0.2);
+  border-left:4px solid var(--accent);
+  border-radius:0 8px 8px 0;
+  padding:1rem 1.5rem;
+  margin:1.5rem 0;
+  font-size:0.88rem;
+  color:var(--text2);
+}
+
+.callout strong { color:var(--accent); }
+
+.callout-warn {
+  background:rgba(255,107,53,0.06);
+  border-color:rgba(255,107,53,0.3);
+  border-left-color:var(--accent4);
+}
+
+.callout-warn strong { color:var(--accent4); }
+
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ══ NAV ══════════════════════════════════════════ -->
+<nav>
+  <a class="nav-logo" href="#hero">
+    <span>PCIe</span> ACADEMY
+  </a>
+  <ul class="nav-links">
+    <li><a href="#roadmap">ROADMAP</a></li>
+    <li><a href="#architecture">ARCHITECTURE</a></li>
+    <li><a href="#topics">TOPICS</a></li>
+    <li><a href="#videos">VIDEOS</a></li>
+    <li><a href="#tlp">TLP GUIDE</a></li>
+    <li><a href="#ltssm">LTSSM</a></li>
+    <li><a href="#speeds">GEN SPEEDS</a></li>
+    <li><a href="#code">CODE</a></li>
+    <li><a href="#glossary">GLOSSARY</a></li>
+    <li><a href="#interview">INTERVIEW</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg-orb orb1"></div>
+  <div class="hero-bg-orb orb2"></div>
+  <div class="hero-bg-orb orb3"></div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-badge">FREE LEARNING HUB • PCIE PROTOCOL</div>
+    <h1>
+      <span class="line1">Master PCIe</span>
+      <span class="line2">Protocol</span>
+    </h1>
+    <p class="hero-sub">Complete free resource for VLSI verification engineers — from Gen1 basics to Gen6 advanced verification with UVM. No cost, no signup.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Generations</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Protocol Layers</div></div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Free Videos</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">Topics</div></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#roadmap" class="btn-primary">Start Learning →</a>
+      <a href="#videos" class="btn-secondary">▶ Watch Videos</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ ROADMAP ══════════════════════════════════════ -->
+<section class="section" id="roadmap">
+  <div class="section-label">HOW TO LEARN</div>
+  <h2 class="section-title">Step-by-Step <span>Learning Roadmap</span></h2>
+  <p class="section-desc">Follow this structured path from zero to job-ready PCIe verification engineer. Each step builds on the previous.</p>
+
+  <div class="path-container reveal">
+    <div class="path-line"></div>
+    <div class="path-steps">
+
+      <div class="path-step">
+        <div class="path-step-num" style="background:linear-gradient(135deg,var(--accent2),var(--accent));color:#000;">01</div>
+        <div class="step-week">DAY 1 — 2 HOURS</div>
+        <div class="step-title">Why PCIe? Background & Overview</div>
+        <div class="step-desc">Understand what PCIe is, why it was invented, how it replaced PCI bus, and where it fits in a modern SoC system (CPU ↔ GPU ↔ NVMe ↔ Ethernet).</div>
+        <div class="step-topics">
+          <span class="topic-tag">PCIe vs PCI</span>
+          <span class="topic-tag">Root Complex</span>
+          <span class="topic-tag">Switch</span>
+          <span class="topic-tag">Endpoint</span>
+          <span class="topic-tag">Point-to-Point</span>
+          <span class="topic-tag">Serial vs Parallel</span>
+        </div>
+      </div>
+
+      <div class="path-step">
+        <div class="path-step-num" style="background:linear-gradient(135deg,var(--accent5),var(--accent2));color:#fff;">02</div>
+        <div class="step-week">WEEK 1 — PHYSICAL LAYER</div>
+        <div class="step-title">Physical Layer — The Wire & Signals</div>
+        <div class="step-desc">Learn how bits travel on copper. Understand lanes (x1, x4, x8, x16), differential pairs, AC coupling, 8b/10b and 128b/130b encoding, scrambling, and the LTSSM state machine.</div>
+        <div class="step-topics">
+          <span class="topic-tag">Lanes x1/x4/x8/x16</span>
+          <span class="topic-tag">8b/10b Encoding</span>
+          <span class="topic-tag">128b/130b</span>
+          <span class="topic-tag">Scrambling</span>
+          <span class="topic-tag">LTSSM</span>
+          <span class="topic-tag">PIPE Interface</span>
+          <span class="topic-tag">PAM4 (Gen6)</span>
+        </div>
+      </div>
+
+      <div class="path-step">
+        <div class="path-step-num" style="background:linear-gradient(135deg,var(--accent3),var(--accent));color:#000;">03</div>
+        <div class="step-week">WEEK 1-2 — DATA LINK LAYER</div>
+        <div class="step-title">Data Link Layer — Reliability & Flow Control</div>
+        <div class="step-desc">Understand how PCIe guarantees reliable delivery using DLLP packets, ACK/NAK retry mechanism, CRC (LCRC), sequence numbers, and credit-based flow control.</div>
+        <div class="step-topics">
+          <span class="topic-tag">DLLP Types</span>
+          <span class="topic-tag">ACK / NAK</span>
+          <span class="topic-tag">LCRC</span>
+          <span class="topic-tag">Sequence Numbers</span>
+          <span class="topic-tag">Flow Control Credits</span>
+          <span class="topic-tag">Posted / NP / Cpl</span>
+          <span class="topic-tag">Retry Buffer</span>
+        </div>
+      </div>
+
+      <div class="path-step">
+        <div class="path-step-num" style="background:linear-gradient(135deg,var(--accent4),#ff4444);color:#fff;">04</div>
+        <div class="step-week">WEEK 2-3 — TRANSACTION LAYER</div>
+        <div class="step-title">Transaction Layer — TLP Packets (Most Important!)</div>
+        <div class="step-desc">This is the heart of PCIe for verification engineers. Learn every TLP type — MRd, MWr, CplD, CfgRd, CfgWr, Messages — and how to decode their headers.</div>
+        <div class="step-topics">
+          <span class="topic-tag">MRd / MWr</span>
+          <span class="topic-tag">CplD / Cpl</span>
+          <span class="topic-tag">CfgRd0/1 CfgWr0/1</span>
+          <span class="topic-tag">3DW / 4DW Header</span>
+          <span class="topic-tag">Byte Enables</span>
+          <span class="topic-tag">Traffic Class</span>
+          <span class="topic-tag">Ordering Rules</span>
+          <span class="topic-tag">ECRC</span>
+        </div>
+      </div>
+
+      <div class="path-step">
+        <div class="path-step-num" style="background:linear-gradient(135deg,#fbbf24,var(--accent4));color:#000;">05</div>
+        <div class="step-week">WEEK 3 — CONFIG SPACE & ENUMERATION</div>
+        <div class="step-title">Configuration Space & Device Enumeration</div>
+        <div class="step-desc">Learn how BIOS/OS discovers PCIe devices during boot. Understand BDF (Bus/Device/Function) addressing, Type 0 and Type 1 config headers, BARs, and the enumeration algorithm.</div>
+        <div class="step-topics">
+          <span class="topic-tag">BDF Addressing</span>
+          <span class="topic-tag">Type 0 Header</span>
+          <span class="topic-tag">Type 1 Header</span>
+          <span class="topic-tag">BAR Registers</span>
+          <span class="topic-tag">Capabilities</span>
+          <span class="topic-tag">Enumeration Flow</span>
+          <span class="topic-tag">ECAM</span>
+        </div>
+      </div>
+
+      <div class="path-step">
+        <div class="path-step-num" style="background:linear-gradient(135deg,#818cf8,var(--accent5));color:#fff;">06</div>
+        <div class="step-week">WEEK 4 — POWER & ERRORS</div>
+        <div class="step-title">Power Management & Error Handling</div>
+        <div class="step-desc">Understand PCIe power states (L0, L0s, L1, L2, L3), ASPM, PME, and how errors are detected, reported, and corrected using AER (Advanced Error Reporting).</div>
+        <div class="step-topics">
+          <span class="topic-tag">L0 / L0s / L1 / L2</span>
+          <span class="topic-tag">ASPM</span>
+          <span class="topic-tag">PME</span>
+          <span class="topic-tag">AER</span>
+          <span class="topic-tag">Correctable Errors</span>
+          <span class="topic-tag">Uncorrectable Errors</span>
+          <span class="topic-tag">Error Forwarding</span>
+        </div>
+      </div>
+
+      <div class="path-step">
+        <div class="path-step-num" style="background:linear-gradient(135deg,var(--accent),var(--accent3));color:#000;">07</div>
+        <div class="step-week">WEEK 5-6 — UVM VERIFICATION</div>
+        <div class="step-title">PCIe Verification with UVM (Your Specialization)</div>
+        <div class="step-desc">Now connect everything to your UVM skills. Build a PCIe VIP, write TLP sequences, scoreboards, coverage models. Learn how real industry testbenches are structured for PCIe IP verification.</div>
+        <div class="step-topics">
+          <span class="topic-tag">PCIe VIP Architecture</span>
+          <span class="topic-tag">TLP Sequence Items</span>
+          <span class="topic-tag">Root Complex Agent</span>
+          <span class="topic-tag">Endpoint Agent</span>
+          <span class="topic-tag">Scoreboard</span>
+          <span class="topic-tag">Coverage Model</span>
+          <span class="topic-tag">Test Plan</span>
+          <span class="topic-tag">PIPE Interface TB</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ ARCHITECTURE ════════════════════════════════ -->
+<div class="arch-bg" id="architecture">
+<section class="section">
+  <div class="section-label">PROTOCOL STACK</div>
+  <h2 class="section-title">PCIe <span>Architecture</span> — 3 Layers</h2>
+  <p class="section-desc">PCIe uses a layered architecture similar to the OSI model in networking. Data flows down through layers on the transmitter and up through layers on the receiver.</p>
+
+  <div class="layer-stack reveal">
+    <div class="layer-card layer-app">
+      <div>
+        <div class="layer-name" style="color:var(--accent4);">Application Layer</div>
+        <div class="layer-full">Software / NVMe / Ethernet</div>
+        <div class="layer-role">Not defined by PCIe spec — this is your DUT logic</div>
+      </div>
+      <div class="layer-items">
+        <span class="layer-item">NVMe</span>
+        <span class="layer-item">Ethernet</span>
+        <span class="layer-item">GPU Driver</span>
+        <span class="layer-item">DMA Engine</span>
+        <span class="layer-item">Custom Logic</span>
+      </div>
+    </div>
+
+    <div class="layer-arrow">↕</div>
+
+    <div class="layer-card layer-tl">
+      <div>
+        <div class="layer-name" style="color:var(--accent);">TL — Transaction Layer</div>
+        <div class="layer-full">TLP Generation & Routing</div>
+        <div class="layer-role">Generates and receives Transaction Layer Packets</div>
+      </div>
+      <div class="layer-items">
+        <span class="layer-item">MRd / MWr</span>
+        <span class="layer-item">CplD / Cpl</span>
+        <span class="layer-item">CfgRd / CfgWr</span>
+        <span class="layer-item">Messages</span>
+        <span class="layer-item">Flow Control</span>
+        <span class="layer-item">Address Routing</span>
+        <span class="layer-item">ECRC</span>
+      </div>
+    </div>
+
+    <div class="layer-arrow">↕</div>
+
+    <div class="layer-card layer-dll">
+      <div>
+        <div class="layer-name" style="color:var(--accent5);">DLL — Data Link Layer</div>
+        <div class="layer-full">Reliable Delivery & DLLP</div>
+        <div class="layer-role">Adds sequence numbers, LCRC, handles ACK/NAK retry</div>
+      </div>
+      <div class="layer-items">
+        <span class="layer-item">Seq Number</span>
+        <span class="layer-item">LCRC</span>
+        <span class="layer-item">ACK / NAK</span>
+        <span class="layer-item">DLLP</span>
+        <span class="layer-item">FC Init</span>
+        <span class="layer-item">UpdateFC</span>
+        <span class="layer-item">Retry Buffer</span>
+        <span class="layer-item">PM DLLPs</span>
+      </div>
+    </div>
+
+    <div class="layer-arrow">↕</div>
+
+    <div class="layer-card layer-pl">
+      <div>
+        <div class="layer-name" style="color:var(--accent3);">PL — Physical Layer</div>
+        <div class="layer-full">Serial Signaling & Link Training</div>
+        <div class="layer-role">Handles encoding, scrambling, serialization, LTSSM</div>
+      </div>
+      <div class="layer-items">
+        <span class="layer-item">8b/10b (Gen1/2)</span>
+        <span class="layer-item">128b/130b (Gen3+)</span>
+        <span class="layer-item">PAM4 (Gen6)</span>
+        <span class="layer-item">LTSSM</span>
+        <span class="layer-item">Scrambling</span>
+        <span class="layer-item">Lanes</span>
+        <span class="layer-item">PIPE</span>
+        <span class="layer-item">Ordered Sets</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Speed Table -->
+  <div style="margin-top:4rem;">
+    <div class="section-label">GENERATIONS</div>
+    <h3 class="section-title" style="font-size:1.8rem;">PCIe <span>Speed</span> Evolution</h3>
+  </div>
+
+  <div class="speed-table-wrap reveal" id="speeds">
+    <table class="speed-table">
+      <thead>
+        <tr>
+          <th>Generation</th>
+          <th>Year</th>
+          <th>Data Rate/Lane</th>
+          <th>Encoding</th>
+          <th>Bandwidth (x16)</th>
+          <th>Bandwidth Growth</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="gen-label">Gen 1</span></td>
+          <td>2003</td>
+          <td>2.5 GT/s</td>
+          <td>8b/10b</td>
+          <td>4 GB/s</td>
+          <td class="speed-bar-cell"><div class="speed-bar" style="width:4%"></div></td>
+        </tr>
+        <tr>
+          <td><span class="gen-label">Gen 2</span></td>
+          <td>2007</td>
+          <td>5.0 GT/s</td>
+          <td>8b/10b</td>
+          <td>8 GB/s</td>
+          <td class="speed-bar-cell"><div class="speed-bar" style="width:8%"></div></td>
+        </tr>
+        <tr>
+          <td><span class="gen-label">Gen 3</span></td>
+          <td>2010</td>
+          <td>8.0 GT/s</td>
+          <td>128b/130b</td>
+          <td>16 GB/s</td>
+          <td class="speed-bar-cell"><div class="speed-bar" style="width:15%"></div></td>
+        </tr>
+        <tr>
+          <td><span class="gen-label">Gen 4</span></td>
+          <td>2017</td>
+          <td>16.0 GT/s</td>
+          <td>128b/130b</td>
+          <td>32 GB/s</td>
+          <td class="speed-bar-cell"><div class="speed-bar" style="width:30%"></div></td>
+        </tr>
+        <tr>
+          <td><span class="gen-label">Gen 5</span></td>
+          <td>2019</td>
+          <td>32.0 GT/s</td>
+          <td>128b/130b</td>
+          <td>64 GB/s</td>
+          <td class="speed-bar-cell"><div class="speed-bar" style="width:60%"></div></td>
+        </tr>
+        <tr>
+          <td><span class="gen-label">Gen 6</span></td>
+          <td>2022</td>
+          <td>64.0 GT/s</td>
+          <td>FLIT + PAM4</td>
+          <td>128 GB/s</td>
+          <td class="speed-bar-cell"><div class="speed-bar" style="width:100%"></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</div>
+
+<!-- ══ TOPICS ═════════════════════════════════════ -->
+<section class="section" id="topics">
+  <div class="section-label">IN-DEPTH TOPICS</div>
+  <h2 class="section-title">All <span>PCIe Topics</span> Explained</h2>
+  <p class="section-desc">Click any topic card to explore. Each covers the concept, diagrams, packet formats, and verification angles.</p>
+
+  <div class="topics-grid reveal">
+
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon topic-icon-blue">🔌</div>
+        <div>
+          <div class="topic-num">TOPIC 01</div>
+          <div class="topic-name">PCIe Topology</div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <p>PCIe is a point-to-point serial interconnect. Unlike PCI which was a shared bus, every PCIe device has a dedicated link to a switch or Root Complex.</p>
+        <ul class="subtopic-list">
+          <li>Root Complex (RC) — CPU-side PCIe host controller</li>
+          <li>Switch — Expands PCIe ports (upstream + downstream)</li>
+          <li>Endpoint (EP) — PCIe device (GPU, NVMe, NIC)</li>
+          <li>Bridge — Connects PCIe to other buses (PCI, USB)</li>
+          <li>BDF = Bus(8-bit) / Device(5-bit) / Function(3-bit)</li>
+          <li>Max 256 buses, 32 devices/bus, 8 functions/device</li>
+          <li>Hierarchy discovered by BIOS during enumeration</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon topic-icon-green">📡</div>
+        <div>
+          <div class="topic-num">TOPIC 02</div>
+          <div class="topic-name">Physical Layer Deep Dive</div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <p>The Physical Layer handles everything at the wire level — how bits are serialized, encoded, and how the link is trained from cold state to active.</p>
+        <ul class="subtopic-list">
+          <li>Each lane = 2 differential pairs (TX+ TX- / RX+ RX-)</li>
+          <li>AC-coupled — removes DC component</li>
+          <li>8b/10b: 8 bits → 10 bits (Gen1/2), 20% overhead</li>
+          <li>128b/130b: 128 bits → 130 bits (Gen3+), ~1.5% overhead</li>
+          <li>FLIT mode + PAM4 modulation in Gen6</li>
+          <li>Scrambling prevents repeated patterns causing EMI</li>
+          <li>Ordered Sets: SOS, FTS, SKP, EIOS, EIEOS</li>
+          <li>PIPE: Standard interface between PCIe ctrl and PHY</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon topic-icon-purple">🔗</div>
+        <div>
+          <div class="topic-num">TOPIC 03</div>
+          <div class="topic-name">Data Link Layer</div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <p>The DLL sits between Physical and Transaction layers. It guarantees packet delivery using sequence numbers, CRC, and retry mechanisms.</p>
+        <ul class="subtopic-list">
+          <li>Wraps TLPs with 12-bit Sequence Number + 32-bit LCRC</li>
+          <li>ACK DLLP sent when TLP received with good CRC</li>
+          <li>NAK DLLP triggers retransmission from retry buffer</li>
+          <li>Flow control: Credits advertised for Header+Data buffers</li>
+          <li>3 VC queues: Posted (P), Non-Posted (NP), Completion (Cpl)</li>
+          <li>InitFC1/InitFC2 DLLPs initialize flow control at link-up</li>
+          <li>UpdateFC DLLPs sent periodically to update credits</li>
+          <li>Power Management DLLPs: PM_Enter_L1, PM_Request_Ack</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon topic-icon-orange">📦</div>
+        <div>
+          <div class="topic-num">TOPIC 04</div>
+          <div class="topic-name">Transaction Layer & TLPs</div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <p>TLPs are the fundamental data units in PCIe. Understanding every TLP type and its header format is essential for verification engineers.</p>
+        <ul class="subtopic-list">
+          <li>Memory Read Request (MRd): 3DW or 4DW header, no data</li>
+          <li>Memory Write Request (MWr): 3DW/4DW header + payload</li>
+          <li>Completion with Data (CplD): response to MRd</li>
+          <li>Config Read/Write: Target device config registers</li>
+          <li>IO Read/Write: Legacy IO space (32-bit only)</li>
+          <li>Message: Interrupts (MSI), PM events, error signaling</li>
+          <li>ECRC: End-to-end CRC, optional, 32-bit</li>
+          <li>Byte Enables: First/Last DW byte enables</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon topic-icon-blue">⚙️</div>
+        <div>
+          <div class="topic-num">TOPIC 05</div>
+          <div class="topic-name">Configuration Space</div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <p>Every PCIe device has a 4KB configuration space (vs 256B in PCI). This is where device capabilities, BARs, and status registers live.</p>
+        <ul class="subtopic-list">
+          <li>Type 0 Header: Endpoint devices (256 bytes standard)</li>
+          <li>Type 1 Header: Bridge/Switch devices</li>
+          <li>BAR0-BAR5: Base Address Registers — map device memory</li>
+          <li>Capabilities Pointer: Links extended capability structures</li>
+          <li>Extended Config Space: 0x100–0xFFF (PCIe-only features)</li>
+          <li>Power Management Cap, MSI Cap, MSI-X Cap</li>
+          <li>AER Extended Capability at 0x100</li>
+          <li>ECAM: Enhanced Config Access Mechanism for 4KB</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon topic-icon-red">⚡</div>
+        <div>
+          <div class="topic-num">TOPIC 06</div>
+          <div class="topic-name">Power Management</div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <p>PCIe has multiple power states. Knowing when links enter/exit low-power states is critical for both verification and system debug.</p>
+        <ul class="subtopic-list">
+          <li>L0: Normal active state — full bandwidth</li>
+          <li>L0s: Idle state — fast (nanoseconds) entry/exit</li>
+          <li>L1: Low power — slower (microseconds) exit</li>
+          <li>L1.1 / L1.2: Sub-states (ASPM L1 sub-states)</li>
+          <li>L2: Near-off — needs D3cold transition first</li>
+          <li>L3: Device fully powered off (Vcc removed)</li>
+          <li>ASPM: Active State Power Management (HW controlled)</li>
+          <li>PME: Power Management Event (wake from sleep)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon topic-icon-yellow">🚨</div>
+        <div>
+          <div class="topic-num">TOPIC 07</div>
+          <div class="topic-name">Error Handling & AER</div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <p>PCIe has comprehensive error detection and reporting. Advanced Error Reporting (AER) is a PCIe capability that provides detailed error information.</p>
+        <ul class="subtopic-list">
+          <li>Correctable Errors: Receiver error, Bad TLP, Replay Timeout</li>
+          <li>Uncorrectable Non-Fatal: Completion Timeout, Malformed TLP</li>
+          <li>Uncorrectable Fatal: Data Corruption, DLP Error</li>
+          <li>ERR_COR, ERR_NONFATAL, ERR_FATAL messages</li>
+          <li>AER Capability: Status/Mask/Severity registers</li>
+          <li>First Error Pointer: Tracks first uncorrectable error</li>
+          <li>Header Log: Captures offending TLP header</li>
+          <li>ECRC check for end-to-end error detection</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon topic-icon-purple">🧪</div>
+        <div>
+          <div class="topic-num">TOPIC 08</div>
+          <div class="topic-name">PCIe Verification Strategy</div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <p>As a DV engineer, your job is to verify every PCIe transaction, error case, and power state. Here's how industry testbenches are built.</p>
+        <ul class="subtopic-list">
+          <li>PCIe VIP: Commercial (Synopsys/Cadence) or custom UVM</li>
+          <li>RC Agent: Drives TLP sequences from Root Complex side</li>
+          <li>EP Agent: Passive monitor or active driver at Endpoint</li>
+          <li>PIPE Monitor: Captures physical layer transactions</li>
+          <li>TLP Scoreboard: Checks req↔completion matching</li>
+          <li>Coverage: All TLP types, all error types, all power states</li>
+          <li>Test Plan: Functional, error injection, stress, perf tests</li>
+          <li>Compliance: PCI-SIG compliance test suite</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ VIDEO SECTION ══════════════════════════════ -->
+<div class="video-bg" id="videos">
+<section class="section-full" style="max-width:1300px;margin:0 auto;padding:6rem 2rem;">
+  <div class="section-label">FREE YOUTUBE VIDEOS</div>
+  <h2 class="section-title">Watch & <span>Learn</span> — All Free</h2>
+  <p class="section-desc">Curated PCIe videos from YouTube — organized by topic. Watch in order for best results.</p>
+
+  <div class="video-tabs">
+    <button class="tab-btn active" onclick="showTab('tab-intro')">INTRO</button>
+    <button class="tab-btn" onclick="showTab('tab-layers')">3 LAYERS</button>
+    <button class="tab-btn" onclick="showTab('tab-tlp')">TLP & DLL</button>
+    <button class="tab-btn" onclick="showTab('tab-advanced')">ADVANCED</button>
+    <button class="tab-btn" onclick="showTab('tab-uvm')">UVM VERIF</button>
+  </div>
+
+  <!-- INTRO VIDEOS -->
+  <div class="video-panel active" id="tab-intro">
+    <div class="video-grid">
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/lL6cqAdJgmw" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-beginner">BEGINNER</span>
+          <div class="video-title">What is PCIe Protocol? Intro & Need for PCIe in VLSI</div>
+          <div class="video-desc">VLSI FOR ALL — Perfect first video. Explains why PCIe was created and its role in modern SoCs.</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/23AEFO5WUro" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-beginner">BEGINNER</span>
+          <div class="video-title">PCIe Gen2 to Gen6 Demo Session — Protocol Overview</div>
+          <div class="video-desc">Complete demo session covering PCIe evolution from Gen2 to Gen6 with UVM verification angle.</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/MQV7jDRv0do" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-mid">INTERMEDIATE</span>
+          <div class="video-title">Keysight PCIe 5.0 Protocol Analyzer Demo</div>
+          <div class="video-desc">See real PCIe traffic captured and decoded — great for understanding actual protocol behavior.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LAYERS VIDEOS -->
+  <div class="video-panel" id="tab-layers">
+    <div class="video-grid">
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/FUwh73BM0EM" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-mid">INTERMEDIATE</span>
+          <div class="video-title">PCIe Gen5 Session 1 — All 3 Layers Overview</div>
+          <div class="video-desc">VLSIGuru demo session covering Physical, Data Link, and Transaction layers with examples.</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/LjoUfHQSsVA" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-beginner">BEGINNER</span>
+          <div class="video-title">PCIe Physical Layer — LTSSM, Encoding, Lanes</div>
+          <div class="video-desc">Explains how bits travel on the wire — 8b/10b encoding, scrambling, and link training basics.</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/XZDiDK8P7OE" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-advanced">ADVANCED</span>
+          <div class="video-title">PCIe 5.0 Simulation & Verification Demo — PLDA + Aldec</div>
+          <div class="video-desc">See how PCIe Gen5 is simulated using VIP in a UVM environment — industry demo.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TLP VIDEOS -->
+  <div class="video-panel" id="tab-tlp">
+    <div class="video-grid">
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/oHemd13VHmU" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-advanced">ADVANCED</span>
+          <div class="video-title">PCIe Gen3 Physical Layer RTL + SV-UVM TB Development</div>
+          <div class="video-desc">Deep-dive into building a PCIe Gen3 testbench with SystemVerilog and UVM from scratch.</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/kqBQ-AvdVEs" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-mid">INTERMEDIATE</span>
+          <div class="video-title">PCIe TLP Transaction Layer Packets Explained</div>
+          <div class="video-desc">Covers MRd, MWr, CplD, Config Read/Write TLP types with packet header breakdown.</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/pW0gGS3DXMU" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-mid">INTERMEDIATE</span>
+          <div class="video-title">PCIe Data Link Layer — Flow Control & DLLP</div>
+          <div class="video-desc">Explains credit-based flow control, ACK/NAK mechanism, and DLLP packet types.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ADVANCED VIDEOS -->
+  <div class="video-panel" id="tab-advanced">
+    <div class="video-grid">
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/9WQNuCiPxMU" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-advanced">ADVANCED</span>
+          <div class="video-title">PCIe Gen6 — FLIT Mode, PAM4, 256 GT/s</div>
+          <div class="video-desc">Covers the major changes in Gen6: FLIT-based protocol, PAM4 signaling, and new error model.</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/Y2T_kQEDc70" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-advanced">ADVANCED</span>
+          <div class="video-title">PCIe Power Management — ASPM, L0s, L1, L2</div>
+          <div class="video-desc">Deep-dive into PCIe power states, ASPM configuration, and power state transitions.</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/5oBJjBMrfR0" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-advanced">ADVANCED</span>
+          <div class="video-title">PCIe Error Handling — AER, Correctable & Fatal Errors</div>
+          <div class="video-desc">Covers Advanced Error Reporting, error classification, and error recovery flows.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UVM VIDEOS -->
+  <div class="video-panel" id="tab-uvm">
+    <div class="video-grid">
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/XZDiDK8P7OE" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-verif">VERIFICATION</span>
+          <div class="video-title">PCIe 5.0 UVM Simulation Demo — Industry TB</div>
+          <div class="video-desc">Full simulation demo of PCIe 5.0 VIP + UVM testbench including driver, monitor, scoreboard.</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/oHemd13VHmU" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-verif">VERIFICATION</span>
+          <div class="video-title">PCIe Gen3 SV-UVM Testbench Development Demo</div>
+          <div class="video-desc">Complete SV-UVM testbench creation for PCIe Gen3 Physical Layer — hands-on coding demo.</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/23AEFO5WUro" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <span class="video-level level-verif">VERIFICATION</span>
+          <div class="video-title">PCIe Gen2–Gen6 Verification + UVM Training Session</div>
+          <div class="video-desc">Industry-level demo of PCIe protocol verification using UVM — covers test plan approach.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+</div>
+
+<!-- ══ TLP GUIDE ══════════════════════════════════ -->
+<div class="tlp-section-bg" id="tlp">
+<section class="section">
+  <div class="section-label">PACKET REFERENCE</div>
+  <h2 class="section-title">Complete <span>TLP Guide</span></h2>
+  <p class="section-desc">Every Transaction Layer Packet type a verification engineer must know. Posted = fire and forget, Non-Posted = requires completion.</p>
+
+  <div class="callout reveal">
+    <strong>Key Rule:</strong> Posted transactions (MWr, Messages) do not require a completion. Non-Posted transactions (MRd, CfgRd, IORd) always require a Completion (CplD or Cpl) from the target.
+  </div>
+
+  <div class="tlp-table-wrap reveal">
+    <table class="tlp-table">
+      <thead>
+        <tr>
+          <th>TLP Type</th>
+          <th>Full Name</th>
+          <th>Type</th>
+          <th>Header Size</th>
+          <th>Has Data?</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tlp-type">MRd</span></td>
+          <td>Memory Read Request</td>
+          <td><span class="tlp-badge non-posted">Non-Posted</span></td>
+          <td>3DW or 4DW</td>
+          <td>❌ No</td>
+          <td>Read from device/host memory. Requires CplD response.</td>
+        </tr>
+        <tr>
+          <td><span class="tlp-type">MWr</span></td>
+          <td>Memory Write Request</td>
+          <td><span class="tlp-badge posted">Posted</span></td>
+          <td>3DW or 4DW</td>
+          <td>✅ Yes</td>
+          <td>Write to device/host memory. No completion required.</td>
+        </tr>
+        <tr>
+          <td><span class="tlp-type">MRdLk</span></td>
+          <td>Memory Read Locked</td>
+          <td><span class="tlp-badge non-posted">Non-Posted</span></td>
+          <td>3DW or 4DW</td>
+          <td>❌ No</td>
+          <td>Locked read — for PCI legacy compatibility only.</td>
+        </tr>
+        <tr>
+          <td><span class="tlp-type">IORd</span></td>
+          <td>I/O Read Request</td>
+          <td><span class="tlp-badge non-posted">Non-Posted</span></td>
+          <td>3DW</td>
+          <td>❌ No</td>
+          <td>Read from legacy I/O space (64KB). Legacy PCI compat only.</td>
+        </tr>
+        <tr>
+          <td><span class="tlp-type">IOWr</span></td>
+          <td>I/O Write Request</td>
+          <td><span class="tlp-badge non-posted">Non-Posted</span></td>
+          <td>3DW</td>
+          <td>✅ Yes</td>
+          <td>Write to legacy I/O space. Requires completion.</td>
+        </tr>
+        <tr>
+          <td><span class="tlp-type">CfgRd0</span></td>
+          <td>Config Read Type 0</td>
+          <td><span class="tlp-badge non-posted">Non-Posted</span></td>
+          <td>3DW</td>
+          <td>❌ No</td>
+          <td>Read from endpoint config space (Type 0 device).</td>
+        </tr>
+        <tr>
+          <td><span class="tlp-type">CfgWr0</span></td>
+          <td>Config Write Type 0</td>
+          <td><span class="tlp-badge non-posted">Non-Posted</span></td>
+          <td>3DW</td>
+          <td>✅ Yes</td>
+          <td>Write to endpoint config space (Type 0 device).</td>
+        </tr>
+        <tr>
+          <td><span class="tlp-type">CfgRd1</span></td>
+          <td>Config Read Type 1</td>
+          <td><span class="tlp-badge non-posted">Non-Posted</span></td>
+          <td>3DW</td>
+          <td>❌ No</td>
+          <td>Read from downstream bridge/switch config space.</td>
+        </tr>
+        <tr>
+          <td><span class="tlp-type">CfgWr1</span></td>
+          <td>Config Write Type 1</td>
+          <td><span class="tlp-badge non-posted">Non-Posted</span></td>
+          <td>3DW</td>
+          <td>✅ Yes</td>
+          <td>Write to downstream bridge/switch config space.</td>
+        </tr>
+        <tr>
+          <td><span class="tlp-type">CplD</span></td>
+          <td>Completion with Data</td>
+          <td><span class="tlp-badge completion">Completion</span></td>
+          <td>3DW</td>
+          <td>✅ Yes</td>
+          <td>Response to MRd, IORd, CfgRd. Contains requested data.</td>
+        </tr>
+        <tr>
+          <td><span class="tlp-type">Cpl</span></td>
+          <td>Completion without Data</td>
+          <td><span class="tlp-badge completion">Completion</span></td>
+          <td>3DW</td>
+          <td>❌ No</td>
+          <td>Response to IOWr, CfgWr. Status only, no data payload.</td>
+        </tr>
+        <tr>
+          <td><span class="tlp-type">Msg</span></td>
+          <td>Message Request</td>
+          <td><span class="tlp-badge posted">Posted</span></td>
+          <td>4DW</td>
+          <td>Optional</td>
+          <td>Interrupts (MSI), PM events (PME), error messages (ERR_*).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TLP Header Format -->
+  <div style="margin-top:3rem;">
+    <h3 style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;">TLP Header Format — <span style="color:var(--accent);">3DW Example (MWr 32-bit)</span></h3>
+
+    <div class="code-block reveal">
+      <div class="code-header">
+        <div class="code-dot" style="background:#ff5f57"></div>
+        <div class="code-dot" style="background:#febc2e"></div>
+        <div class="code-dot" style="background:#28c840"></div>
+        <span>TLP Header — Memory Write Request (3DW / 32-bit address)</span>
+      </div>
+      <div class="code-body">
+<span class="cm">// Byte  [31:24]      [23:16]       [15:8]        [7:0]</span>
+<span class="cm">// ─────────────────────────────────────────────────────────────────</span>
+<span class="cm">// DW0:  Fmt[2:0]+Type[4:0]  TC[2:0]+Attr  TH+TD+EP+Attr  Length[9:0]</span>
+
+<span class="cm">// Fmt = 010 (3DW with data), Type = 00000 (Memory)</span>
+<span class="kw">Fmt</span>[2:0]   = <span class="num">3'b010</span>;  <span class="cm">// 3DW header + data payload</span>
+<span class="kw">Type</span>[4:0]  = <span class="num">5'b00000</span>; <span class="cm">// Memory Request</span>
+<span class="kw">TC</span>[2:0]    = <span class="num">3'b000</span>;  <span class="cm">// Traffic Class 0 (default)</span>
+<span class="kw">Length</span>[9:0]= <span class="num">10'h001</span>; <span class="cm">// 1DW = 4 bytes of payload</span>
+
+<span class="cm">// DW1:  RequesterID[15:0]    Tag[7:0]   LastBE[3:0]  FirstBE[3:0]</span>
+<span class="kw">ReqID</span>     = <span class="num">16'hBDF0</span>;  <span class="cm">// Bus:Device:Function of requester</span>
+<span class="kw">Tag</span>[7:0]   = <span class="num">8'h00</span>;   <span class="cm">// Unique tag per outstanding req</span>
+<span class="kw">LastBE</span>    = <span class="num">4'b0000</span>;  <span class="cm">// Last DW byte enables (0=all)</span>
+<span class="kw">FirstBE</span>   = <span class="num">4'b1111</span>;  <span class="cm">// First DW byte enables (all)</span>
+
+<span class="cm">// DW2:  Address[31:2] + Reserved[1:0] (32-bit addressing)</span>
+<span class="kw">Address</span>[31:2] = <span class="num">30'h1000_0000</span>; <span class="cm">// Target memory address</span>
+<span class="kw">Reserved</span>[1:0] = <span class="num">2'b00</span>;
+
+<span class="cm">// Payload: Data to write</span>
+<span class="kw">Data</span>[31:0] = <span class="num">32'hDEAD_BEEF</span>;
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ══ LTSSM ══════════════════════════════════════ -->
+<section class="section" id="ltssm">
+  <div class="section-label">STATE MACHINE</div>
+  <h2 class="section-title">LTSSM — <span>Link Training</span> States</h2>
+  <p class="section-desc">The Link Training and Status State Machine (LTSSM) controls how a PCIe link goes from cold power-on to fully active. It has 11 primary states.</p>
+
+  <div class="callout reveal">
+    <strong>For Verification:</strong> Always check LTSSM reaches <strong>L0</strong> after reset de-assertion. Common bugs: stuck in Polling.Active, Config.Linkwidth.Start, or Recovery states.
+  </div>
+
+  <div class="ltssm-grid reveal">
+    <div class="ltssm-state st-detect">
+      <div class="state-name">Detect</div>
+      <div class="state-desc">Initial state. Tests if there is a receiver on the other end. Transitions to Polling when receiver detected.</div>
+    </div>
+    <div class="ltssm-state st-polling">
+      <div class="state-name">Polling</div>
+      <div class="state-desc">Both sides send TS1 ordered sets. Establishes bit lock and symbol lock. Sub-states: Polling.Active, Polling.Compliance.</div>
+    </div>
+    <div class="ltssm-state st-config">
+      <div class="state-name">Configuration</div>
+      <div class="state-desc">Lane count and link width negotiated here. Sends TS1/TS2 with lane/link numbers. Moves to L0 when complete.</div>
+    </div>
+    <div class="ltssm-state st-l0">
+      <div class="state-name">L0</div>
+      <div class="state-desc">✅ NORMAL ACTIVE STATE. Full bandwidth data transfer. Link is up, TLPs can flow. Target state for all verification tests.</div>
+    </div>
+    <div class="ltssm-state st-recovery">
+      <div class="state-name">Recovery</div>
+      <div class="state-desc">Entered when link quality degrades or speed change needed. Re-trains link. Exits back to L0 or goes to Hot Reset.</div>
+    </div>
+    <div class="ltssm-state st-l0s">
+      <div class="state-name">L0s</div>
+      <div class="state-desc">Electrical idle state. Fast entry/exit (nanoseconds). One direction can be in L0s while other is in L0.</div>
+    </div>
+    <div class="ltssm-state st-l1">
+      <div class="state-name">L1</div>
+      <div class="state-desc">Lower power than L0s. Both lanes in electrical idle. Slower wakeup (microseconds). Used by ASPM for power saving.</div>
+    </div>
+    <div class="ltssm-state st-l2">
+      <div class="state-name">L2</div>
+      <div class="state-desc">Near power-off. Main power removed, Vaux only. PME can wake device from L2. Requires full link retrain to return.</div>
+    </div>
+    <div class="ltssm-state st-hotreset">
+      <div class="state-name">Hot Reset</div>
+      <div class="state-desc">Link-level reset. Clears all state. Entered via Training Sequence TS1 with Hot Reset bit. Returns to Detect.</div>
+    </div>
+    <div class="ltssm-state st-disabled">
+      <div class="state-name">Disabled</div>
+      <div class="state-desc">Link disabled via Disable Link bit in Training Sequences. Both sides stop transmitting. Requires re-enable to exit.</div>
+    </div>
+    <div class="ltssm-state st-loopback">
+      <div class="state-name">Loopback</div>
+      <div class="state-desc">Test mode. Loopback master sends data, slave reflects it back. Used for physical layer testing and compliance.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CODE SECTION ═══════════════════════════════ -->
+<div class="arch-bg" id="code">
+<section class="section">
+  <div class="section-label">UVM CODE</div>
+  <h2 class="section-title">PCIe <span>UVM Code</span> Examples</h2>
+  <p class="section-desc">Ready-to-use SystemVerilog UVM code for PCIe verification — based on real industry testbench patterns.</p>
+
+  <div class="accordion reveal">
+
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span>PCIe TLP Sequence Item (apb_seq_item)</span>
+        <span class="acc-arrow">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dot" style="background:#ff5f57"></div>
+            <div class="code-dot" style="background:#febc2e"></div>
+            <div class="code-dot" style="background:#28c840"></div>
+            <span>pcie_tlp_item.sv</span>
+          </div>
+          <div class="code-body">
+<span class="kw">class</span> <span class="type">pcie_tlp_item</span> <span class="kw">extends</span> uvm_sequence_item;
+  <span class="fn">`uvm_object_utils</span>(pcie_tlp_item)
+
+  <span class="cm">// TLP Type</span>
+  <span class="kw">typedef enum</span> <span class="type">logic</span>[<span class="num">7:0</span>] {
+    MRd    = <span class="num">8'h00</span>, MWr    = <span class="num">8'h40</span>,
+    CfgRd0 = <span class="num">8'h04</span>, CfgWr0 = <span class="num">8'h44</span>,
+    CplD   = <span class="num">8'h4A</span>, Cpl    = <span class="num">8'h0A</span>
+  } tlp_type_e;
+
+  <span class="kw">rand</span> <span class="type">tlp_type_e</span>   tlp_type;
+  <span class="kw">rand</span> <span class="type">logic</span>[<span class="num">31:0</span>]  address;
+  <span class="kw">rand</span> <span class="type">logic</span>[<span class="num">31:0</span>]  data[];      <span class="cm">// dynamic array for payload</span>
+  <span class="kw">rand</span> <span class="type">logic</span>[<span class="num">9:0</span>]   length;      <span class="cm">// in DWs (0=1024)</span>
+  <span class="kw">rand</span> <span class="type">logic</span>[<span class="num">15:0</span>]  requester_id;
+  <span class="kw">rand</span> <span class="type">logic</span>[<span class="num">7:0</span>]   tag;
+  <span class="kw">rand</span> <span class="type">logic</span>[<span class="num">3:0</span>]   first_be, last_be;
+  <span class="kw">rand</span> <span class="type">logic</span>[<span class="num">2:0</span>]   tc;           <span class="cm">// Traffic Class 0-7</span>
+       <span class="type">logic</span>[<span class="num">1:0</span>]   cpl_status;   <span class="cm">// 00=SC 01=UR 10=CRS</span>
+
+  <span class="cm">// Constraints</span>
+  <span class="kw">constraint</span> c_addr_align {
+    address[<span class="num">1:0</span>] == <span class="num">2'b00</span>;  <span class="cm">// DW-aligned</span>
+  }
+  <span class="kw">constraint</span> c_tag_range {
+    tag <span class="kw">inside</span> {[<span class="num">8'h00</span>:<span class="num">8'hFF</span>]};
+  }
+  <span class="kw">constraint</span> c_length {
+    length <span class="kw">inside</span> {[<span class="num">1</span>:<span class="num">256</span>]};
+    data.size() == length;
+  }
+
+  <span class="kw">function</span> <span class="kw">new</span>(string name = <span class="str">"pcie_tlp_item"</span>);
+    <span class="kw">super</span>.new(name);
+  <span class="kw">endfunction</span>
+<span class="kw">endclass</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span>PCIe UVM Sequence — Memory Write + Read</span>
+        <span class="acc-arrow">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dot" style="background:#ff5f57"></div>
+            <div class="code-dot" style="background:#febc2e"></div>
+            <div class="code-dot" style="background:#28c840"></div>
+            <span>pcie_mem_rw_seq.sv</span>
+          </div>
+          <div class="code-body">
+<span class="kw">class</span> <span class="type">pcie_mem_rw_seq</span> <span class="kw">extends</span> uvm_sequence #(<span class="type">pcie_tlp_item</span>);
+  <span class="fn">`uvm_object_utils</span>(pcie_mem_rw_seq)
+
+  <span class="kw">rand</span> <span class="type">logic</span>[<span class="num">31:0</span>] base_addr;
+  <span class="kw">rand</span> <span class="type">int</span>          num_txns;
+
+  <span class="kw">constraint</span> c_range {
+    base_addr <span class="kw">inside</span> {[<span class="num">32'h0000_0000</span>:<span class="num">32'h7FFF_FFFF</span>]};
+    base_addr[<span class="num">1:0</span>] == <span class="num">0</span>;
+    num_txns <span class="kw">inside</span> {[<span class="num">1</span>:<span class="num">64</span>]};
+  }
+
+  <span class="kw">task</span> body();
+    <span class="type">pcie_tlp_item</span> wr_tlp, rd_tlp;
+
+    <span class="fn">`uvm_info</span>(<span class="fn">get_name</span>(),
+      $sformatf(<span class="str">"Starting %0d MWr/MRd pairs at 0x%08h"</span>,
+        num_txns, base_addr), UVM_LOW)
+
+    <span class="kw">repeat</span>(num_txns) begin
+      <span class="cm">// Memory Write</span>
+      wr_tlp = <span class="type">pcie_tlp_item</span>::<span class="fn">type_id::create</span>(<span class="str">"wr_tlp"</span>);
+      <span class="fn">start_item</span>(wr_tlp);
+      assert(wr_tlp.<span class="fn">randomize</span>() <span class="kw">with</span> {
+        tlp_type == MWr;
+        address  == base_addr;
+        length   == <span class="num">1</span>;
+        first_be == <span class="num">4'hF</span>;
+      });
+      <span class="fn">finish_item</span>(wr_tlp);
+
+      <span class="cm">// Memory Read</span>
+      rd_tlp = <span class="type">pcie_tlp_item</span>::<span class="fn">type_id::create</span>(<span class="str">"rd_tlp"</span>);
+      <span class="fn">start_item</span>(rd_tlp);
+      assert(rd_tlp.<span class="fn">randomize</span>() <span class="kw">with</span> {
+        tlp_type == MRd;
+        address  == base_addr;
+        length   == <span class="num">1</span>;
+      });
+      <span class="fn">finish_item</span>(rd_tlp);
+
+      base_addr += <span class="num">4</span>;  <span class="cm">// next DW address</span>
+    <span class="kw">end</span>
+  <span class="kw">endtask</span>
+<span class="kw">endclass</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span>PCIe Coverage Model — TLP Types + Power States</span>
+        <span class="acc-arrow">▶</span>
+      </div>
+      <div class="acc-body">
+        <div class="code-block">
+          <div class="code-header">
+            <div class="code-dot" style="background:#ff5f57"></div>
+            <div class="code-dot" style="background:#febc2e"></div>
+            <div class="code-dot" style="background:#28c840"></div>
+            <span>pcie_coverage.sv</span>
+          </div>
+          <div class="code-body">
+<span class="kw">class</span> <span class="type">pcie_coverage</span> <span class="kw">extends</span> uvm_subscriber #(<span class="type">pcie_tlp_item</span>);
+  <span class="fn">`uvm_component_utils</span>(pcie_coverage)
+
+  <span class="type">pcie_tlp_item</span> txn;
+
+  <span class="cm">// Coverage: All TLP types</span>
+  <span class="kw">covergroup</span> tlp_type_cg;
+    cp_type: <span class="kw">coverpoint</span> txn.tlp_type {
+      <span class="kw">bins</span> mem_rd   = {MRd};
+      <span class="kw">bins</span> mem_wr   = {MWr};
+      <span class="kw">bins</span> cfg_rd0  = {CfgRd0};
+      <span class="kw">bins</span> cfg_wr0  = {CfgWr0};
+      <span class="kw">bins</span> cpl_data = {CplD};
+      <span class="kw">bins</span> cpl_only = {Cpl};
+    }
+    cp_tc: <span class="kw">coverpoint</span> txn.tc {
+      <span class="kw">bins</span> tc0 = {<span class="num">3'd0</span>};
+      <span class="kw">bins</span> tc1 = {<span class="num">3'd1</span>};
+      <span class="kw">bins</span> tc_other = {[<span class="num">3'd2</span>:<span class="num">3'd7</span>]};
+    }
+    cp_len: <span class="kw">coverpoint</span> txn.length {
+      <span class="kw">bins</span> single  = {<span class="num">1</span>};
+      <span class="kw">bins</span> small   = {[<span class="num">2</span>:<span class="num">16</span>]};
+      <span class="kw">bins</span> medium  = {[<span class="num">17</span>:<span class="num">128</span>]};
+      <span class="kw">bins</span> max_pkt = {<span class="num">256</span>};
+    }
+    cx_type_len: <span class="kw">cross</span> cp_type, cp_len;
+  <span class="kw">endgroup</span>
+
+  <span class="cm">// Coverage: Completion status</span>
+  <span class="kw">covergroup</span> cpl_status_cg;
+    cp_status: <span class="kw">coverpoint</span> txn.cpl_status {
+      <span class="kw">bins</span> sc  = {<span class="num">2'b00</span>}; <span class="cm">// Successful</span>
+      <span class="kw">bins</span> ur  = {<span class="num">2'b01</span>}; <span class="cm">// Unsupported Request</span>
+      <span class="kw">bins</span> crs = {<span class="num">2'b10</span>}; <span class="cm">// Config Retry Status</span>
+    }
+  <span class="kw">endgroup</span>
+
+  <span class="kw">function</span> <span class="kw">new</span>(string name, uvm_component parent);
+    <span class="kw">super</span>.new(name, parent);
+    tlp_type_cg  = <span class="kw">new</span>();
+    cpl_status_cg = <span class="kw">new</span>();
+  <span class="kw">endfunction</span>
+
+  <span class="kw">function</span> <span class="kw">void</span> write(<span class="type">pcie_tlp_item</span> t);
+    txn = t;
+    tlp_type_cg.<span class="fn">sample</span>();
+    <span class="kw">if</span> (t.tlp_type <span class="kw">inside</span> {CplD, Cpl})
+      cpl_status_cg.<span class="fn">sample</span>();
+  <span class="kw">endfunction</span>
+<span class="kw">endclass</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- ══ QUICK REFERENCE ════════════════════════════ -->
+<section class="section">
+  <div class="section-label">CHEAT SHEET</div>
+  <h2 class="section-title">Quick <span>Reference</span></h2>
+  <p class="section-desc">Keep these handy during your PCIe verification work.</p>
+
+  <div class="ref-grid reveal">
+
+    <div class="ref-card">
+      <h4>TLP Header Fields</h4>
+      <div class="ref-row"><span class="ref-key">Fmt[2:0]</span><span class="ref-val">Format + Data presence</span></div>
+      <div class="ref-row"><span class="ref-key">Type[4:0]</span><span class="ref-val">TLP type (Mem/IO/Cfg/Msg)</span></div>
+      <div class="ref-row"><span class="ref-key">TC[2:0]</span><span class="ref-val">Traffic Class (0-7)</span></div>
+      <div class="ref-row"><span class="ref-key">Attr[2:0]</span><span class="ref-val">Snoop, Relax, No Snoop</span></div>
+      <div class="ref-row"><span class="ref-key">Length[9:0]</span><span class="ref-val">Payload in DWs (0=1024)</span></div>
+      <div class="ref-row"><span class="ref-key">Tag[7:0]</span><span class="ref-val">Unique per outstanding req</span></div>
+      <div class="ref-row"><span class="ref-key">FirstBE[3:0]</span><span class="ref-val">First DW byte enables</span></div>
+      <div class="ref-row"><span class="ref-key">LastBE[3:0]</span><span class="ref-val">Last DW byte enables</span></div>
+    </div>
+
+    <div class="ref-card">
+      <h4>DLLP Types</h4>
+      <div class="ref-row"><span class="ref-key">ACK</span><span class="ref-val">Acknowledge TLP received OK</span></div>
+      <div class="ref-row"><span class="ref-key">NAK</span><span class="ref-val">Request retransmission</span></div>
+      <div class="ref-row"><span class="ref-key">InitFC1</span><span class="ref-val">Initial flow control (phase 1)</span></div>
+      <div class="ref-row"><span class="ref-key">InitFC2</span><span class="ref-val">Initial flow control (phase 2)</span></div>
+      <div class="ref-row"><span class="ref-key">UpdateFC</span><span class="ref-val">Credit update during operation</span></div>
+      <div class="ref-row"><span class="ref-key">PM_Enter_L1</span><span class="ref-val">Request L1 power state</span></div>
+      <div class="ref-row"><span class="ref-key">PM_Request_Ack</span><span class="ref-val">Acknowledge power request</span></div>
+      <div class="ref-row"><span class="ref-key">Vendor_Specific</span><span class="ref-val">Vendor defined DLLP</span></div>
+    </div>
+
+    <div class="ref-card">
+      <h4>Fmt[2:0] Encoding</h4>
+      <div class="ref-row"><span class="ref-key">000</span><span class="ref-val">3DW header, no data</span></div>
+      <div class="ref-row"><span class="ref-key">001</span><span class="ref-val">4DW header, no data</span></div>
+      <div class="ref-row"><span class="ref-key">010</span><span class="ref-val">3DW header + data</span></div>
+      <div class="ref-row"><span class="ref-key">011</span><span class="ref-val">4DW header + data</span></div>
+      <div class="ref-row"><span class="ref-key">100</span><span class="ref-val">TLP Prefix (Gen3+)</span></div>
+    </div>
+
+    <div class="ref-card">
+      <h4>Completion Status</h4>
+      <div class="ref-row"><span class="ref-key">000 (SC)</span><span class="ref-val">Successful Completion</span></div>
+      <div class="ref-row"><span class="ref-key">001 (UR)</span><span class="ref-val">Unsupported Request</span></div>
+      <div class="ref-row"><span class="ref-key">010 (CRS)</span><span class="ref-val">Config Retry Status</span></div>
+      <div class="ref-row"><span class="ref-key">100 (CA)</span><span class="ref-val">Completer Abort</span></div>
+    </div>
+
+    <div class="ref-card">
+      <h4>Key Register Offsets</h4>
+      <div class="ref-row"><span class="ref-key">0x000</span><span class="ref-val">Vendor/Device ID</span></div>
+      <div class="ref-row"><span class="ref-key">0x004</span><span class="ref-val">Command / Status</span></div>
+      <div class="ref-row"><span class="ref-key">0x008</span><span class="ref-val">Class Code / Rev ID</span></div>
+      <div class="ref-row"><span class="ref-key">0x010-0x024</span><span class="ref-val">BAR0-BAR5</span></div>
+      <div class="ref-row"><span class="ref-key">0x034</span><span class="ref-val">Capabilities Pointer</span></div>
+      <div class="ref-row"><span class="ref-key">0x100</span><span class="ref-val">AER Extended Cap</span></div>
+    </div>
+
+    <div class="ref-card">
+      <h4>PCIe Ordered Sets</h4>
+      <div class="ref-row"><span class="ref-key">TS1 / TS2</span><span class="ref-val">Training Sequences 1 & 2</span></div>
+      <div class="ref-row"><span class="ref-key">SOS</span><span class="ref-val">Skip Ordered Set (Gen1/2)</span></div>
+      <div class="ref-row"><span class="ref-key">FTS</span><span class="ref-val">Fast Training Sequence</span></div>
+      <div class="ref-row"><span class="ref-key">EIOS</span><span class="ref-val">Electrical Idle Ordered Set</span></div>
+      <div class="ref-row"><span class="ref-key">EIEOS</span><span class="ref-val">Electrical Idle Exit OS</span></div>
+      <div class="ref-row"><span class="ref-key">SDS</span><span class="ref-val">Start Data Stream (Gen3+)</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ GLOSSARY ══════════════════════════════════ -->
+<div class="arch-bg" id="glossary">
+<section class="section">
+  <div class="section-label">TERMINOLOGY</div>
+  <h2 class="section-title">PCIe <span>Glossary</span></h2>
+  <p class="section-desc">All PCIe abbreviations and terms explained clearly.</p>
+
+  <div class="gloss-grid reveal">
+    <div class="gloss-card"><div class="gloss-term">ACK / NAK</div><div class="gloss-def">Acknowledge / Negative Acknowledge — DLL packets confirming TLP receipt (ACK) or requesting retry (NAK)</div></div>
+    <div class="gloss-card"><div class="gloss-term">AER</div><div class="gloss-def">Advanced Error Reporting — PCIe extended capability for detailed error detection, classification, and reporting</div></div>
+    <div class="gloss-card"><div class="gloss-term">ASPM</div><div class="gloss-def">Active State Power Management — hardware mechanism to autonomously enter L0s/L1 during idle periods</div></div>
+    <div class="gloss-card"><div class="gloss-term">BAR</div><div class="gloss-def">Base Address Register — config register used to map device memory/IO space into the system address map</div></div>
+    <div class="gloss-card"><div class="gloss-term">BDF</div><div class="gloss-def">Bus/Device/Function — 16-bit address uniquely identifying every PCIe function (8+5+3 bits)</div></div>
+    <div class="gloss-card"><div class="gloss-term">CplD / Cpl</div><div class="gloss-def">Completion with Data / Completion — TLP response to non-posted requests. CplD carries returned data.</div></div>
+    <div class="gloss-card"><div class="gloss-term">DLLP</div><div class="gloss-def">Data Link Layer Packet — packets generated by DLL for flow control, ACK/NAK, and power management</div></div>
+    <div class="gloss-card"><div class="gloss-term">ECAM</div><div class="gloss-def">Enhanced Configuration Access Mechanism — allows 4KB config space access (PCI only supports 256B)</div></div>
+    <div class="gloss-card"><div class="gloss-term">ECRC</div><div class="gloss-def">End-to-End CRC — optional 32-bit CRC covering TLP header+data for end-to-end data integrity</div></div>
+    <div class="gloss-card"><div class="gloss-term">EP</div><div class="gloss-def">Endpoint — PCIe device that initiates or completes transactions (GPU, NVMe, NIC, FPGA)</div></div>
+    <div class="gloss-card"><div class="gloss-term">FTS</div><div class="gloss-def">Fast Training Sequence — ordered set used to quickly re-establish sync after exiting L0s power state</div></div>
+    <div class="gloss-card"><div class="gloss-term">FLIT</div><div class="gloss-def">Flow Control Unit — Gen6's new fixed-length transmission unit replacing variable-length TLP approach</div></div>
+    <div class="gloss-card"><div class="gloss-term">GT/s</div><div class="gloss-def">Giga-Transfers per second — raw line rate including encoding overhead (different from GB/s)</div></div>
+    <div class="gloss-card"><div class="gloss-term">LCRC</div><div class="gloss-def">Link CRC — 32-bit CRC added by DLL to each TLP for link-level error detection</div></div>
+    <div class="gloss-card"><div class="gloss-term">LTSSM</div><div class="gloss-def">Link Training and Status State Machine — state machine governing PCIe link initialization and power states</div></div>
+    <div class="gloss-card"><div class="gloss-term">MSI / MSI-X</div><div class="gloss-def">Message Signaled Interrupts — PCIe mechanism to signal interrupts via memory writes instead of sideband signals</div></div>
+    <div class="gloss-card"><div class="gloss-term">PAM4</div><div class="gloss-def">Pulse Amplitude Modulation 4 — Gen6 signaling with 4 voltage levels (2 bits/symbol) to double throughput</div></div>
+    <div class="gloss-card"><div class="gloss-term">PCI-SIG</div><div class="gloss-def">PCI Special Interest Group — the standards body that defines and maintains the PCIe specification</div></div>
+    <div class="gloss-card"><div class="gloss-term">PIPE</div><div class="gloss-def">PHY Interface for PCI Express — standard interface between PCIe MAC controller and PHY (SerDes)</div></div>
+    <div class="gloss-card"><div class="gloss-term">PME</div><div class="gloss-def">Power Management Event — message TLP from device to RC requesting wake from low-power state</div></div>
+    <div class="gloss-card"><div class="gloss-term">RC</div><div class="gloss-def">Root Complex — the host-side PCIe controller that connects CPU and memory to the PCIe fabric</div></div>
+    <div class="gloss-card"><div class="gloss-term">TC</div><div class="gloss-def">Traffic Class — 3-bit field (TC0-TC7) in TLP header for QoS prioritization of different traffic types</div></div>
+    <div class="gloss-card"><div class="gloss-term">TLP</div><div class="gloss-def">Transaction Layer Packet — the fundamental data unit in PCIe for transferring data between components</div></div>
+    <div class="gloss-card"><div class="gloss-term">VC</div><div class="gloss-def">Virtual Channel — logical channel for grouping traffic types. VC0 is mandatory; VC1-VC7 optional.</div></div>
+  </div>
+</section>
+</div>
+
+<!-- ══ INTERVIEW Q&A ══════════════════════════════ -->
+<section class="section" id="interview">
+  <div class="section-label">INTERVIEW PREP</div>
+  <h2 class="section-title">Top <span>Interview</span> Questions</h2>
+  <p class="section-desc">Most commonly asked PCIe verification interview questions with clear answers.</p>
+
+  <div class="interview-grid reveal">
+
+    <div class="interview-card">
+      <div class="interview-q">What are the 3 layers of PCIe and their roles?</div>
+      <div class="interview-a">Physical Layer: serializes data, handles encoding (8b/10b/128b130b), LTSSM link training. Data Link Layer: adds seq numbers + LCRC, handles ACK/NAK retry and flow control. Transaction Layer: generates/decodes TLPs, handles address routing and ordering.</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-q">What is the difference between Posted and Non-Posted TLPs?</div>
+      <div class="interview-a">Posted TLPs (MWr, Messages) do not require a completion — fire and forget. Non-Posted TLPs (MRd, CfgRd, IORd, IOWr) always require a completion response (CplD or Cpl) from the target before the requester can free its tag.</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-q">How does PCIe flow control work?</div>
+      <div class="interview-a">Credit-based. Receiver advertises its buffer credits (Header + Data) for 3 queues (Posted, Non-Posted, Completion) during InitFC handshake at link-up. Transmitter only sends when it has credits. Credits are returned via UpdateFC DLLPs after receiver processes packets.</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-q">What is the LTSSM and what state is normal operation?</div>
+      <div class="interview-a">Link Training and Status State Machine — governs all PCIe link states. Normal active operation is the L0 state. After reset, the LTSSM goes: Detect → Polling → Configuration → L0. Verification should check L0 is reached within spec time after reset.</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-q">What is the difference between 3DW and 4DW TLP headers?</div>
+      <div class="interview-a">3DW header uses 32-bit addressing (for memory below 4GB). 4DW header uses 64-bit addressing (for memory above 4GB). The Fmt field indicates: 000=3DW no data, 001=4DW no data, 010=3DW+data, 011=4DW+data.</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-q">What is a Completion Timeout and how is it handled?</div>
+      <div class="interview-a">When a Non-Posted request (MRd) is sent and no CplD is received within the timeout window, a Completion Timeout occurs. It's an uncorrectable non-fatal error. The requester reports it via AER. Common causes: target hung, link down, routing error.</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-q">What is BDF and how many devices can PCIe support?</div>
+      <div class="interview-a">BDF = Bus(8-bit)/Device(5-bit)/Function(3-bit). PCIe supports up to 256 buses, 32 devices per bus, 8 functions per device — giving 65,536 unique functions. BIOS/OS discovers them during enumeration by issuing Config Read TLPs to each BDF.</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-q">How do you verify PCIe error injection in UVM?</div>
+      <div class="interview-a">Inject errors via sequence: send malformed TLP (bad ECRC, wrong length, poisoned data), verify DUT logs error in AER status registers, check ERR_* message TLP is sent to RC, verify correctable errors don't affect traffic, uncorrectable non-fatal cause function reset.</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-q">What is the PIPE interface in PCIe?</div>
+      <div class="interview-a">PHY Interface for PCI Express — a standardized interface between the PCIe MAC/controller and the PHY (SerDes). It abstracts the physical implementation details. Key signals: TxData, RxData, TxElecIdle, RxElecIdle, Rate, PowerDown, PhyStatus, RxStatus.</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-q">What is the difference between L0s and L1 power states?</div>
+      <div class="interview-a">L0s: Electrical idle on one or both directions. Very fast entry/exit (nanoseconds). One side can be active. Minimal power saving. L1: Both directions in electrical idle. Slower exit (microseconds). Deeper power saving. Requires DLLP handshake (PM_Enter_L1 / PM_Request_Ack) to enter.</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-q">What coverage should a PCIe VIP include?</div>
+      <div class="interview-a">All TLP types (MRd/MWr/CplD/Cfg/Msg), all TC values (TC0-7), all completion statuses (SC/UR/CA/CRS), max payload sizes, byte enable patterns, all LTSSM states, power state transitions (L0→L0s→L1→L2), all error types (correctable/non-fatal/fatal), cross coverage of type × TC × length.</div>
+    </div>
+
+    <div class="interview-card">
+      <div class="interview-q">What is MSI-X and how does it differ from MSI?</div>
+      <div class="interview-a">MSI (Message Signaled Interrupts): up to 32 interrupt vectors, single BAR location. MSI-X: up to 2048 vectors, each with its own address+data in a table stored in device memory (separate BAR), maskable per vector. Both use memory write TLPs to signal interrupts instead of sideband INT# pins.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">⬡ PCIe ACADEMY</span>
+        <p>Free, comprehensive PCIe learning resource for VLSI verification engineers. From Physical Layer basics to Gen6 UVM verification — all in one place, completely free.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="#roadmap">Learning Roadmap</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#topics">All Topics</a></li>
+          <li><a href="#ltssm">LTSSM States</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="#tlp">TLP Guide</a></li>
+          <li><a href="#speeds">Gen Speeds</a></li>
+          <li><a href="#code">Code Examples</a></li>
+          <li><a href="#glossary">Glossary</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Prep</h4>
+        <ul>
+          <li><a href="#interview">Interview Q&A</a></li>
+          <li><a href="#videos">Free Videos</a></li>
+          <li><a href="#roadmap">Step-by-Step Plan</a></li>
+          <li><a href="#hero">Back to Top</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 PCIe Academy — Free Educational Resource</p>
+      <p>Built for VLSI verification engineers • All videos from YouTube</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ JAVASCRIPT ══════════════════════════════════ -->
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / scrollHeight) * 100;
+  document.getElementById('progressBar').style.width = progress + '%';
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Tab switching
+function showTab(tabId) {
+  document.querySelectorAll('.video-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Accordion
+function toggleAcc(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.acc-header').forEach(h => h.classList.remove('open'));
+  document.querySelectorAll('.acc-body').forEach(b => b.classList.remove('open'));
+  // Open clicked if it was closed
+  if (!isOpen) {
+    header.classList.add('open');
+    body.classList.add('open');
+  }
+}
+
+// Smooth nav highlighting
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 100;
+    if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.style.color = '';
+    if (link.getAttribute('href') === '#' + current) {
+      link.style.color = 'var(--accent)';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
